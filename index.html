@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Gin Zar - Простая энциклопедия</title>
+    <style>
+        /* Базовые стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0a1f0a;
+            color: white;
+            padding: 10px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Заголовок */
+        header {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #1a3c1a;
+            border-radius: 10px;
+            border: 2px solid #2e7d32;
+        }
+        
+        h1 {
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+        
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #152715;
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            min-width: 150px;
+            background-color: #1a3c1a;
+            border-radius: 8px;
+            border: 1px solid #2e7d32;
+        }
+        
+        /* Кнопки сезонов */
+        .season-selector {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #152715;
+            border-radius: 10px;
+        }
+        
+        .season-btn {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .season-btn:hover {
+            background-color: #4caf50;
+        }
+        
+        .season-btn.active {
+            background-color: #4caf50;
+            font-weight: bold;
+        }
+        
+        /* Карточки зомби */
+        .zombies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .zombie-card {
+            background-color: #1a3c1a;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .zombie-card:hover {
+            transform: translateY(-5px);
+            border-color: #4caf50;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .zombie-card h3 {
+            color: #4caf50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .zombie-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Карточки оружия */
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .weapon-card {
+            background-color: #1a3c1a;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .weapon-card h3 {
+            color: #4caf50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Детальная карточка зомби */
+        .zombie-detail {
+            background-color: #1a3c1a;
+            border: 3px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .detail-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2e7d32;
+        }
+        
+        .detail-header h2 {
+            color: #4caf50;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .detail-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-stat {
+            background-color: #152715;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2e7d32;
+        }
+        
+        .detail-description {
+            background-color: #152715;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        /* Защита от копирования */
+        .no-copy {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #152715;
+            border-radius: 10px;
+            border-top: 2px solid #2e7d32;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .zombies-grid,
+            .weapons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .season-btn {
+                display: block;
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .detail-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Сезонные стили */
+        body.spring {
+            background-color: #1b5e20;
+        }
+        
+        body.summer {
+            background-color: #0d530d;
+        }
+        
+        body.autumn {
+            background-color: #3e2723;
+        }
+        
+        body.autumn .zombie-card,
+        body.autumn .weapon-card {
+            border-color: #8d6e63;
+        }
+        
+        body.autumn .season-btn.active {
+            background-color: #8d6e63;
+        }
+        
+        body.winter {
+            background-color: #0d47a1;
+        }
+        
+        body.winter .zombie-card,
+        body.winter .weapon-card {
+            border-color: #42a5f5;
+        }
+        
+        body.winter .season-btn.active {
+            background-color: #42a5f5;
+        }
+    </style>
+</head>
+<body class="no-copy">
+    <div class="container">
+        <header>
+            <h1>🧟 ZOMBIE GIN ZAR 🧟</h1>
+            <p>Простая энциклопедия зомби и оружия</p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div>Всего зомби</div>
+                <div style="color: #4caf50; font-size: 24px; font-weight: bold;">24</div>
+            </div>
+            <div class="stat-item">
+                <div>Всего оружия</div>
+                <div style="color: #4caf50; font-size: 24px; font-weight: bold;">11</div>
+            </div>
+            <div class="stat-item">
+                <div>Общий урон</div>
+                <div style="color: #ff9800; font-size: 24px; font-weight: bold;">1M+</div>
+            </div>
+        </div>
+        
+        <div class="season-selector">
+            <p style="margin-bottom: 10px; color: #4caf50;">Выберите стиль:</p>
+            <button class="season-btn active" onclick="changeSeason('zombie')">🧟 Зомби</button>
+            <button class="season-btn" onclick="changeSeason('spring')">🌸 Весна</button>
+            <button class="season-btn" onclick="changeSeason('summer')">☀️ Лето</button>
+            <button class="season-btn" onclick="changeSeason('autumn')">🍂 Осень</button>
+            <button class="season-btn" onclick="changeSeason('winter')">❄️ Зима</button>
+        </div>
+        
+        <!-- Карточки зомби -->
+        <h2 style="color: #4caf50; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+            🧟 Основные зомби
+        </h2>
+        <div class="zombies-grid" id="zombiesContainer">
+            <!-- Зомби будут добавлены через JavaScript -->
+        </div>
+        
+        <!-- Карточки оружия -->
+        <h2 style="color: #4caf50; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+            🔫 Основное оружие
+        </h2>
+        <div class="weapons-grid" id="weaponsContainer">
+            <!-- Оружие будет добавлено через JavaScript -->
+        </div>
+        
+        <!-- Детальная карточка зомби -->
+        <div class="zombie-detail" id="zombieDetail">
+            <!-- Будет заполнена при клике на зомби -->
+        </div>
+        
+        <footer>
+            <p>© 2025-2026 Zombie Gin Zar. Все права защищены.</p>
+            <p style="color: #81c784; font-size: 14px; margin-top: 10px;">
+                🔒 Защищено от копирования
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Все данные о зомби
+        const zombies = [
+            { name: "Зомби-страх", health: 100, damage: 30, icon: "😱", type: "обычный", description: "Базовый зомби, пугает игроков" },
+            { name: "Зомби-силач", health: 500, damage: 100, icon: "💪", type: "сильный", description: "Очень сильный зомби" },
+            { name: "Зомби-хакер", health: 1000, damage: 300, icon: "👨‍💻", type: "особый", description: "Взламывает системы" },
+            { name: "Зомби-невидимка", health: 5000, damage: 1000, icon: "👻", type: "особый", description: "Становится невидимым" },
+            { name: "Зомби-прыгун", health: 8000, damage: 1200, icon: "🦘", type: "быстрый", description: "Прыгает на большие расстояния" },
+            { name: "Зомби-скелет", health: 10000, damage: 1800, icon: "💀", type: "быстрый", description: "Быстрый и опасный" },
+            { name: "Зомби-огонь", health: 18000, damage: 9000, icon: "🔥", type: "элементальный", description: "Управляет огнём" },
+            { name: "Зомби-омон", health: 23000, damage: 8000, icon: "👮", type: "бронированный", description: "Имеет защитную экипировку" },
+            { name: "Зомби-лёд", health: 50000, damage: 9500, icon: "❄️", type: "элементальный", description: "Замораживает врагов" },
+            { name: "Зомби-маньяк", health: 70000, damage: 6000, icon: "🔪", type: "особый", description: "Безумно быстрый" },
+            { name: "Зомби с пистолетом", health: 100000, damage: 2500, icon: "🧟🔫", type: "вооруженный", description: "Вооружён пистолетом" },
+            { name: "Зомби с автоматом", health: 30000, damage: 5500, icon: "🧟🔫", type: "вооруженный", description: "Стреляет очередями" },
+            { name: "Зомби с пулемётом", health: 50000, damage: 6700, icon: "🧟🔫", type: "вооруженный", description: "Мощный пулемётчик" },
+            { name: "Зомби с гранатами", health: 85000, damage: 3500, icon: "🧟💣", type: "вооруженный", description: "Метатель гранат" },
+            { name: "Зомби-секретный агент", health: 1000000, damage: 7000, icon: "🕵️", type: "элитный", description: "Элитный зомби-агент" },
+            { name: "Зомби-робот", health: 3000000, damage: 8000, icon: "🤖", type: "механический", description: "Механический зомби" },
+            { name: "Зомби-киборг", health: 5000000, damage: 9000, icon: "👾", type: "механический", description: "Получеловек-полумашина" },
+            { name: "Зомби-пасх", health: 10000, damage: 100, spawnRate: "1.00%", icon: "🐰", type: "праздничный", description: "Пасхальный зомби" },
+            { name: "Зомби-хомиллон", health: 120000, damage: 1200, spawnRate: "6.00%", icon: "🎭", type: "редкий", description: "Редкий и опасный" },
+            { name: "Босс Zombie Gin Zar", health: 1000000000, damage: 1000000, icon: "👑", type: "босс", description: "Главный босс игры" }
+        ];
+        
+        // Все данные об оружии
+        const weapons = [
+            { name: "Кухонный нож", damage: 10, price: "Бесплатно", icon: "🔪", type: "ближний бой", description: "Начальное оружие" },
+            { name: "Мачете", damage: 50, price: "300 монет", icon: "⚔️", type: "ближний бой", description: "Хорошее ближнее оружие" },
+            { name: "Топор", damage: 100, price: "1000 монет", icon: "🪓", type: "ближний бой", description: "Мощное рубящее оружие" },
+            { name: "Пистолет Glock", damage: 500, price: "5000 монет", icon: "🔫", type: "пистолет", description: "Стандартный пистолет" },
+            { name: "Пистолет Desert Eagle", damage: 600, price: "8000 монет", icon: "🔫", type: "пистолет", description: "Мощный пистолет" },
+            { name: "Автомат Калашникова", damage: 900, price: "16000 монет", icon: "🔫", type: "автомат", description: "Надёжный автомат" },
+            { name: "Сюрикены", damage: 1300, price: "30000 монет", icon: "🥷", type: "метательное", description: "Метательное оружие" },
+            { name: "Дробовик", damage: 3000, price: "50000 монет", icon: "🔫", type: "дробовик", description: "Мощный дробовик" },
+            { name: "Пулемёт", damage: 5000, price: "80000 монет", icon: "🔫", type: "пулемёт", description: "Скорострельный пулемёт" },
+            { name: "Миниган", damage: 8000, price: "120000 монет", icon: "🔫", type: "пулемёт", description: "Максимальная скорострельность" },
+            { name: "РПГ", damage: 10000, price: "150000 монет", icon: "🚀", type: "тяжёлое", description: "Самое мощное оружие" }
+        ];
+        
+        // Функция для форматирования чисел
+        function formatNumber(num) {
+            if (typeof num === 'string') return num;
+            
+            if (num >= 1000000000) {
+                return (num / 1000000000).toFixed(1) + ' млрд';
+            }
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + ' млн';
+            }
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + ' тыс';
+            }
+            return num.toString();
+        }
+        
+        // Загрузка зомби при открытии страницы
+        function loadZombies() {
+            const container = document.getElementById('zombiesContainer');
+            container.innerHTML = '';
+            
+            zombies.forEach(zombie => {
+                const card = document.createElement('div');
+                card.className = 'zombie-card';
+                
+                card.innerHTML = `
+                    <h3>${zombie.icon} ${zombie.name}</h3>
+                    <div class="zombie-stats">
+                        <div class="stat-row">
+                            <span>❤️ Здоровье:</span>
+                            <span style="color: #ef5350; font-weight: bold;">${formatNumber(zombie.health)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>⚔️ Урон:</span>
+                            <span style="color: #ff9800; font-weight: bold;">${formatNumber(zombie.damage)}</span>
+                        </div>
+                        ${zombie.spawnRate ? `
+                        <div class="stat-row">
+                            <span>🎲 Шанс появления:</span>
+                            <span>${zombie.spawnRate}</span>
+                        </div>
+                        ` : ''}
+                        <div class="stat-row">
+                            <span>🏷️ Тип:</span>
+                            <span>${zombie.type}</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; color: #a5d6a7; font-size: 14px;">
+                        👆 Нажмите для подробной информации
+                    </div>
+                `;
+                
+                // Добавляем обработчик клика
+                card.addEventListener('click', function() {
+                    showZombieDetail(zombie);
+                });
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // Загрузка оружия при открытии страницы
+        function loadWeapons() {
+            const container = document.getElementById('weaponsContainer');
+            container.innerHTML = '';
+            
+            weapons.forEach(weapon => {
+                const card = document.createElement('div');
+                card.className = 'weapon-card';
+                
+                card.innerHTML = `
+                    <h3>${weapon.icon} ${weapon.name}</h3>
+                    <div class="zombie-stats">
+                        <div class="stat-row">
+                            <span>⚔️ Урон:</span>
+                            <span style="color: #ff9800; font-weight: bold;">${formatNumber(weapon.damage)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>💰 Цена:</span>
+                            <span style="color: #ffd700; font-weight: bold;">${weapon.price}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🏷️ Тип:</span>
+                            <span>${weapon.type}</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; color: #a5d6a7; font-size: 14px;">
+                        ${weapon.description}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // Показать детальную информацию о зомби
+        function showZombieDetail(zombie) {
+            const detailContainer = document.getElementById('zombieDetail');
+            
+            detailContainer.innerHTML = `
+                <div class="detail-header">
+                    <h2>${zombie.icon} ${zombie.name}</h2>
+                    <div style="color: #81c784; margin-top: 5px;">Тип: ${zombie.type}</div>
+                </div>
+                
+                <div class="detail-stats">
+                    <div class="detail-stat">
+                        <div style="font-size: 18px; color: #a5d6a7;">❤️ Здоровье</div>
+                        <div style="font-size: 28px; color: #ef5350; font-weight: bold;">${formatNumber(zombie.health)}</div>
+                    </div>
+                    
+                    <div class="detail-stat">
+                        <div style="font-size: 18px; color: #a5d6a7;">⚔️ Урон</div>
+                        <div style="font-size: 28px; color: #ff9800; font-weight: bold;">${formatNumber(zombie.damage)}</div>
+                    </div>
+                    
+                    ${zombie.spawnRate ? `
+                    <div class="detail-stat">
+                        <div style="font-size: 18px; color: #a5d6a7;">🎲 Шанс появления</div>
+                        <div style="font-size: 28px; color: #ba68c8; font-weight: bold;">${zombie.spawnRate}</div>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="detail-stat">
+                        <div style="font-size: 18px; color: #a5d6a7;">🎯 Сложность</div>
+                        <div style="font-size: 28px; color: #4caf50; font-weight: bold;">
+                            ${zombie.type === 'босс' ? 'Очень высокая' : 
+                              zombie.health >= 1000000 ? 'Высокая' :
+                              zombie.health >= 10000 ? 'Средняя' : 'Низкая'}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-description">
+                    <h3 style="color: #4caf50; margin-bottom: 10px;">📖 Подробное описание</h3>
+                    <p style="line-height: 1.6;">${zombie.description}</p>
+                    
+                    ${zombie.type === 'босс' ? `
+                    <div style="margin-top: 15px; padding: 15px; background-color: rgba(255, 87, 34, 0.1); border-radius: 5px; border-left: 3px solid #ff5722;">
+                        <strong style="color: #ff5722;">⚠️ ВНИМАНИЕ: ГЛАВНЫЙ БОСС</strong>
+                        <p style="margin-top: 5px; color: #ffab91;">Самый опасный зомби в игре. Для победы требуется мощное оружие и хорошая стратегия.</p>
+                    </div>
+                    ` : ''}
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="hideZombieDetail()" style="background-color: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                        Скрыть детальную информацию
+                    </button>
+                </div>
+            `;
+            
+            // Показываем детальную карточку
+            detailContainer.style.display = 'block';
+            
+            // Прокручиваем страницу к детальной карточке
+            detailContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Скрыть детальную информацию
+        function hideZombieDetail() {
+            const detailContainer = document.getElementById('zombieDetail');
+            detailContainer.style.display = 'none';
+        }
+        
+        // Смена сезонов
+        function changeSeason(season) {
+            // Убираем все классы сезонов
+            document.body.className = 'no-copy';
+            
+            // Добавляем класс выбранного сезона
+            if (season !== 'zombie') {
+                document.body.classList.add(season);
+            }
+            
+            // Обновляем активную кнопку
+            const buttons = document.querySelectorAll('.season-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(getSeasonEmoji(season))) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        // Получить emoji для сезона
+        function getSeasonEmoji(season) {
+            const emojis = {
+                'zombie': '🧟',
+                'spring': '🌸',
+                'summer': '☀️',
+                'autumn': '🍂',
+                'winter': '❄️'
+            };
+            return emojis[season] || '🧟';
+        }
+        
+        // Защита от копирования
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Копирование запрещено!');
+            return false;
+        });
+        
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            alert('Копирование запрещено!');
+            return false;
+        });
+        
+        // Загружаем данные при открытии страницы
+        window.onload = function() {
+            loadZombies();
+            loadWeapons();
+            
+            // Показываем первого зомби для примера
+            setTimeout(() => {
+                if (zombies.length > 0) {
+                    showZombieDetail(zombies[0]);
+                }
+            }, 500);
+        };
+    </script>
+</body>
+</html>
